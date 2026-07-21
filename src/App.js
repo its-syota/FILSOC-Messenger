@@ -1,16 +1,31 @@
 import './App.css';
+import { useEffect, useRef, useState } from 'react';
+
 
 function App() {
+    const [text, setText] = useState('');
+  const textareaRef = useRef(null);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }, [text]);
+
   return (
     <div className="App">
       <div>
-        <h1>FILSOC messenger test</h1>
+        <h1>FILSOC Alumni Messenger</h1>
       </div>
       <div>
-        <input type="text" placeholder="Type here..." style={{ width: '300px', height: '40px', fontSize: '18px' }} />
+        <textarea 
+        ref={textareaRef}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Type here..."/>
       </div>
       <div>
-        <button onClick={() => console.log('Clicked!')}>Click Me</button>
+        <button onClick={() => console.log('Clicked!')}>Send</button>
       </div>
 
     </div>
